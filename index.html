@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversor Inteligente</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <main class="container">
+
+    <!-- TÍTULO -->
+    <header class="header">
+      <h1 class="title">
+        <span class="title-prefix">&gt;_</span>CONVERSOR
+        <span class="title-accent">INTELIGENTE</span>
+      </h1>
+      <p class="subtitle">// unidades · moedas · fórmulas</p>
+    </header>
+
+    <!-- ÁREA DE ENTRADA -->
+    <section class="card input-card">
+      <div class="card-label">ENTRADA</div>
+
+      <div class="field-group">
+        <label class="field-label" for="valorInput">VALOR</label>
+        <div class="input-wrapper">
+          <span class="input-icon">Σ</span>
+          <input type="number" id="valorInput" class="input-field" placeholder="0.00" step="any" autocomplete="off" />
+          <span class="input-cursor"></span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="tipoSelect">TIPO DE CONVERSÃO</label>
+        <div class="select-wrapper">
+          <select id="tipoSelect" class="select-field">
+            <option value="">— SELECIONAR CONVERSÃO —</option>
+            <optgroup label="◈ UNIDADES DE TEMPERATURA">
+              <option value="c_f">Celsius → Fahrenheit</option>
+              <option value="f_c">Fahrenheit → Celsius</option>
+            </optgroup>
+            <optgroup label="◈ UNIDADES DE COMPRIMENTO">
+              <option value="m_cm">Metros → Centímetros</option>
+              <option value="cm_m">Centímetros → Metros</option>
+            </optgroup>
+            <optgroup label="◈ UNIDADES DE MASSA">
+              <option value="kg_g">Quilogramas → Gramas</option>
+            </optgroup>
+            <optgroup label="◈ UNIDADES DE TEMPO">
+              <option value="h_min">Horas → Minutos</option>
+            </optgroup>
+            <optgroup label="◈ MOEDAS (SIMULADAS)">
+              <option value="real_dolar">Real → Dólar</option>
+              <option value="dolar_real">Dólar → Real</option>
+              <option value="real_euro">Real → Euro</option>
+              <option value="euro_real">Euro → Real</option>
+            </optgroup>
+          </select>
+          <span class="select-arrow">▼</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btnConverter" class="btn btn-primary">
+          <span class="btn-icon">⟳</span> CONVERTER
+        </button>
+        <button id="btnLimpar" class="btn btn-secondary">
+          <span class="btn-icon">✕</span> LIMPAR
+        </button>
+      </div>
+    </section>
+
+    <!-- ÁREA DE ERRO -->
+    <div id="erroArea" class="error-area" aria-live="polite"></div>
+
+    <!-- ÁREA DE RESULTADO -->
+    <section id="resultadoSection" class="card result-card hidden">
+      <div class="card-label">OUTPUT</div>
+      <div id="resultadoDisplay" class="resultado-display">
+        <span id="resultadoValor" class="resultado-valor"></span>
+      </div>
+      <div id="formulaDisplay" class="formula-display">
+        <span class="formula-label">FÓRMULA:</span>
+        <span id="formulaTexto" class="formula-texto"></span>
+      </div>
+    </section>
+
+    <!-- HISTÓRICO -->
+    <section id="historicoSection" class="card historico-card hidden">
+      <div class="card-label-row">
+        <div class="card-label">HISTÓRICO</div>
+        <button id="btnLimparHistorico" class="btn-ghost">LIMPAR LOG</button>
+      </div>
+      <ul id="historicoLista" class="historico-lista"></ul>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>CONVERSOR INTELIGENTE ● &copy; Senai Prog Web</span>
+    <span class="footer-dot">●</span>
+    <span>Carlos Correia</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
